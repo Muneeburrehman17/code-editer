@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Code Editor Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <h1>CodeEditor Pro</h1>
+            </div>
+            <div class="controls">
+                <select id="language">
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="json">JSON</option>
+                    <option value="xml">XML</option>
+                </select>
+                <select id="theme">
+                    <option value="dracula">Dracula</option>
+                    <option value="monokai">Monokai</option>
+                    <option value="material">Material</option>
+                    <option value="default">Default</option>
+                </select>
+                <button id="newBtn"><i class="fas fa-file"></i> New</button>
+                <button id="openBtn"><i class="fas fa-folder-open"></i> Open</button>
+                <button id="saveBtn"><i class="fas fa-save"></i> Save</button>
+                <button id="runBtn"><i class="fas fa-play"></i> Run</button>
+                <button id="formatBtn"><i class="fas fa-magic"></i> Format</button>
+                <button id="fullscreenBtn"><i class="fas fa-expand"></i></button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="file-explorer">
+                    <h3><i class="fas fa-folder"></i> Files</h3>
+                    <div id="fileList"></div>
+                </div>
+                <div class="minimap">
+                    <h3><i class="fas fa-map"></i> Minimap</h3>
+                    <div id="minimapContent"></div>
+                </div>
+            </div>
+            
+            <div class="editor-section">
+                <div class="tabs">
+                    <div class="tab active" data-file="untitled.js">
+                        <span>untitled.js</span>
+                        <i class="fas fa-times close-tab"></i>
+                    </div>
+                </div>
+                <div class="editor-container">
+                    <textarea id="codeEditor" placeholder="// Welcome to CodeEditor Pro\n// Start coding here..."></textarea>
+                </div>
+                <div class="status-bar">
+                    <span id="cursorPos">Ln 1, Col 1</span>
+                    <span id="fileSize">0 bytes</span>
+                    <span id="encoding">UTF-8</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="output-section">
+            <div class="output-tabs">
+                <button class="output-tab active" data-tab="console">Console</button>
+                <button class="output-tab" data-tab="preview">Preview</button>
+                <button class="output-tab" data-tab="problems">Problems</button>
+            </div>
+            <div class="output-content">
+                <div id="console" class="output-panel active"></div>
+                <div id="preview" class="output-panel"></div>
+                <div id="problems" class="output-panel"></div>
+            </div>
+        </div>
+    </div>
+    
+    <input type="file" id="fileInput" style="display: none;" accept=".js,.py,.html,.css,.json,.xml,.txt">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/selection/active-line.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
